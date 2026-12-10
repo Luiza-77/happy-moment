@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  pages     Page[]
+  createdAt DateTime @default(now())
+}
+
+model Page {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  occasion    String
+  recipient   String
+  title       String
+  message     String
+  coverUrl    String?
+  isPublished Boolean  @default(false)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  wishes      Wish[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Wish {
+  id         String   @id @default(cuid())
+  authorName String
+  text       String
+  status     String   @default("pending")
+  pageId     String
+  page       Page     @relation(fields: [pageId], references: [id])
+  createdAt  DateTime @default(now())
+}
