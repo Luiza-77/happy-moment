@@ -49,3 +49,4 @@ prisma/migrations/
 # Загруженные пользователями файлы
 public/uploads/
 !.env.example
+AGENTS.md
