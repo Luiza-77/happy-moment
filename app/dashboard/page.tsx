@@ -337,7 +337,7 @@ export default function DashboardPage() {
                         className={`${actionButton} bg-indigo-100 text-indigo-700 hover:bg-indigo-200`}
                         title="Показать QR-код"
                       >
-                        📱 QR
+                        📱 QR для участников
                       </button>
 
                       <button
@@ -345,33 +345,33 @@ export default function DashboardPage() {
                         className={`${actionButton} bg-blue-100 text-blue-700 hover:bg-blue-200`}
                         title="Скачать альбом пожеланий"
                       >
-                        📄 Альбом
+                        📄 Скачать альбом пожеланий
                       </button>
 
                       <button
                         onClick={() =>
                           copyLink(
                             `${window.location.origin}/p/${page.slug}`,
-                            'Ссылка для гостей'
+                            'Ссылка для участников'
                           )
                         }
                         className={`${actionButton} bg-green-100 text-green-700 hover:bg-green-200`}
                         title="Без праздничного режима"
                       >
-                        📨 Для гостей
+                        📨 Ссылка для участников
                       </button>
 
                       <button
                         onClick={() =>
                           copyLink(
                             `${window.location.origin}/p/${page.slug}/recipient`,
-                            'Ссылка для именинника'
+                            'Ссылка для адресата'
                           )
                         }
                         className={`${actionButton} bg-purple-100 text-purple-700 hover:bg-purple-200`}
                         title="С праздничным режимом"
                       >
-                        🎁 Для именинника
+                        🎁 Ссылка для адресата
                       </button>
                     </>
                   )}
@@ -428,7 +428,7 @@ export default function DashboardPage() {
               onClick={(e) => e.stopPropagation()}
             >
               <h3 className="text-xl font-bold text-gray-900 mb-2">
-                QR-код для гостей
+                QR-код для участников
               </h3>
               <p className="text-sm text-gray-500 mb-6">
                 Распечатайте или покажите на экране

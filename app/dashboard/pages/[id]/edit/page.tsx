@@ -82,7 +82,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Имя получателя *</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Кому адресовано *</label>
               <input value={recipient} onChange={(e) => setRecipient(e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none" />
             </div>
             <div>
