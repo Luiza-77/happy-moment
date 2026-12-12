@@ -199,14 +199,14 @@ export default function FestivalMode({
         </div>
       )}
 
-      <div className="relative z-10 mt-14 w-full shrink-0 text-center md:mt-28">
-        <p className="mb-1 text-[10px] uppercase tracking-[0.35em] text-pink-200 md:mb-2 md:text-sm">
+      <div className="relative z-10 mt-8 w-full shrink-0 text-center md:mt-12">
+        <p className="mb-1 text-[10px] uppercase tracking-[0.3em] text-pink-200 md:text-xs">
           A little magic for you
         </p>
-        <h1 className="font-serif text-2xl font-bold text-white drop-shadow-lg md:text-5xl">
+        <h1 className="font-serif text-2xl font-bold text-white drop-shadow-lg md:text-4xl">
           Почта тёплых пожеланий
         </h1>
-        <p className="mt-1 text-[10px] text-pink-100/80 md:mt-3 md:text-base">
+        <p className="mt-1 text-[10px] text-pink-100/80 md:text-sm">
           Для тебя приготовили письма, наполненные любовью ♡
         </p>
       </div>
@@ -338,15 +338,15 @@ export default function FestivalMode({
 
         .letter-layout {
           display: grid;
-          grid-template-columns: 58px minmax(0, 500px) 58px;
+          grid-template-columns: 64px minmax(0, 600px) 64px;
           align-items: center;
           justify-content: center;
-          gap: 20px;
+          gap: 24px;
         }
 
         .side-arrow {
-          width: 54px;
-          height: 54px;
+          width: 60px;
+          height: 60px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -369,7 +369,7 @@ export default function FestivalMode({
         .envelope {
           position: relative;
           width: 100%;
-          height: 290px;
+          height: 330px;
           margin: 0 auto;
           filter: drop-shadow(0 25px 35px rgba(0,0,0,.25));
           overflow: visible;
@@ -389,8 +389,8 @@ export default function FestivalMode({
           left: 4%;
           top: 4%;
           width: 92%;
-          height: min(62vh, 540px);
-          min-height: 350px;
+          height: min(58vh, 500px);
+          min-height: 340px;
           padding: 20px;
           border-radius: 5px;
           background: linear-gradient(145deg, #fff, #fffaf7);
@@ -481,7 +481,7 @@ export default function FestivalMode({
 
         @keyframes openFlap {
           to {
-            transform: rotateX(180deg);
+            transform: rotateX(140deg);
             z-index: 2;
           }
         }
@@ -492,7 +492,7 @@ export default function FestivalMode({
             opacity: 0;
           }
           100% {
-            transform: translateY(-95px) scale(1);
+            transform: translateY(-70px) scale(1);
             opacity: 1;
           }
         }
@@ -527,13 +527,13 @@ export default function FestivalMode({
           }
 
           .letter-layout {
-            grid-template-columns: 38px minmax(0, 1fr) 38px;
-            gap: 7px;
+            grid-template-columns: 40px minmax(0, 1fr) 40px;
+            gap: 8px;
           }
 
           .side-arrow {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             font-size: 24px;
           }
 

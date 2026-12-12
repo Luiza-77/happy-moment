@@ -3,8 +3,6 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { QRCodeSVG } from 'qrcode.react'
-// @ts-ignore
-import html2pdf from 'html2pdf.js'
 
 interface Page {
   id: string
@@ -195,7 +193,7 @@ export default function DashboardPage() {
                 (w: any) => `
               <div style="border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; background: #fff; page-break-inside: avoid;">
                 <p style="font-size: 16px; line-height: 1.5; margin-bottom: 15px; font-style: italic;">«${w.text}»</p>
-                <p style="text-align: right; font-weight: bold; color: #db2777; margin: 0;"> ${w.authorName}</p>
+                <p style="text-align: right; font-weight: bold; color: #db2777; margin: 0;">${w.authorName}</p>
               </div>
             `
               )
@@ -207,6 +205,9 @@ export default function DashboardPage() {
           </div>
         </div>
       `
+
+      const html2pdfModule = await import('html2pdf.js')
+      const html2pdf = html2pdfModule.default
 
       const opt = {
         margin: 10,
@@ -231,14 +232,11 @@ export default function DashboardPage() {
     )
   }
 
-  const actionButton =
-    'min-h-10 rounded-lg px-3 py-2 text-xs font-medium transition text-center sm:text-sm'
-
   return (
-    <main className="min-h-screen bg-gray-50 px-3 py-4 sm:px-6 sm:py-8">
+    <main className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-purple-50 px-3 py-4 sm:px-6 sm:py-8">
       <div className="mx-auto w-full max-w-4xl">
         {/* Шапка */}
-        <header className="mb-6 flex flex-col gap-3 rounded-xl bg-white p-4 shadow-sm sm:mb-8 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <header className="mb-6 flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-sm sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
             🎉 Happy Moment
           </h1>
@@ -266,7 +264,7 @@ export default function DashboardPage() {
           <button
             onClick={handleCreate}
             disabled={creating}
-            className="w-full rounded-lg bg-pink-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-pink-700 disabled:opacity-50 sm:w-auto sm:py-2.5"
+            className="w-full rounded-lg bg-gradient-to-r from-pink-600 to-purple-600 px-5 py-3 text-sm font-medium text-white shadow-md transition hover:shadow-lg disabled:opacity-50 sm:w-auto sm:py-2.5"
           >
             {creating ? 'Создание...' : '+ Создать страницу'}
           </button>
@@ -274,8 +272,8 @@ export default function DashboardPage() {
 
         {/* Уведомление о копировании */}
         {copyMessage && (
-          <div className="mb-4 break-words rounded-lg bg-green-50 p-3 text-sm text-green-700">
-            {copyMessage}
+          <div className="mb-4 break-words rounded-lg bg-green-50 border border-green-200 p-3 text-sm text-green-700 shadow-sm">
+            ✅ {copyMessage}
           </div>
         )}
 
@@ -299,17 +297,17 @@ export default function DashboardPage() {
             {pages.map((page) => (
               <article
                 key={page.id}
-                className="min-w-0 rounded-xl bg-white p-4 shadow-sm sm:p-6"
+                className="min-w-0 rounded-2xl bg-white p-5 shadow-sm transition hover:shadow-md sm:p-6"
               >
                 {/* Информация о странице */}
-                <div className="mb-4 min-w-0">
+                <div className="mb-5 min-w-0">
                   <div className="mb-2 flex flex-wrap items-center gap-2">
-                    <h3 className="break-words text-base font-bold text-gray-900 sm:text-lg">
+                    <h3 className="break-words text-lg font-bold text-gray-900 sm:text-xl">
                       {page.title || 'Без названия'}
                     </h3>
 
                     <span
-                      className={`rounded-full px-2.5 py-1 text-xs font-medium ${
+                      className={`rounded-full px-3 py-1 text-xs font-medium ${
                         page.isPublished
                           ? 'bg-green-100 text-green-700'
                           : 'bg-gray-100 text-gray-600'
@@ -325,92 +323,111 @@ export default function DashboardPage() {
                 </div>
 
                 {/* Кнопки действий */}
-                <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+                <div className="space-y-3">
                   {page.isPublished && (
                     <>
-                      <button
-                        onClick={() =>
-                          setQrLink(
-                            `${window.location.origin}/p/${page.slug}`
-                          )
-                        }
-                        className={`${actionButton} bg-indigo-100 text-indigo-700 hover:bg-indigo-200`}
-                        title="Показать QR-код"
-                      >
-                        📱 QR для участников
-                      </button>
+                      {/* Блок: Ссылки и доступ */}
+                      <div>
+                        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                          Ссылки и доступ
+                        </p>
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                          <button
+                            onClick={() =>
+                              copyLink(
+                                `${window.location.origin}/p/${page.slug}/recipient`,
+                                'Ссылка для адресата'
+                              )
+                            }
+                            className="flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 px-3 py-2.5 text-xs font-medium text-white shadow-sm transition hover:shadow-md sm:text-sm"
+                            title="С праздничным режимом"
+                          >
+                            🎁 Ссылка для адресата
+                          </button>
 
-                      <button
-                        onClick={() => downloadPDF(page.id)}
-                        className={`${actionButton} bg-blue-100 text-blue-700 hover:bg-blue-200`}
-                        title="Скачать альбом пожеланий"
-                      >
-                        📄 Скачать альбом пожеланий
-                      </button>
+                          <button
+                            onClick={() =>
+                              copyLink(
+                                `${window.location.origin}/p/${page.slug}`,
+                                'Ссылка для участников'
+                              )
+                            }
+                            className="flex items-center justify-center gap-2 rounded-lg bg-green-100 px-3 py-2.5 text-xs font-medium text-green-700 transition hover:bg-green-200 sm:text-sm"
+                            title="Без праздничного режима"
+                          >
+                            📨 Ссылка для участников
+                          </button>
 
-                      <button
-                        onClick={() =>
-                          copyLink(
-                            `${window.location.origin}/p/${page.slug}`,
-                            'Ссылка для участников'
-                          )
-                        }
-                        className={`${actionButton} bg-green-100 text-green-700 hover:bg-green-200`}
-                        title="Без праздничного режима"
-                      >
-                        📨 Ссылка для участников
-                      </button>
+                          <button
+                            onClick={() =>
+                              setQrLink(
+                                `${window.location.origin}/p/${page.slug}`
+                              )
+                            }
+                            className="flex items-center justify-center gap-2 rounded-lg bg-indigo-100 px-3 py-2.5 text-xs font-medium text-indigo-700 transition hover:bg-indigo-200 sm:text-sm"
+                            title="Показать QR-код"
+                          >
+                            📱 QR для участников
+                          </button>
 
-                      <button
-                        onClick={() =>
-                          copyLink(
-                            `${window.location.origin}/p/${page.slug}/recipient`,
-                            'Ссылка для адресата'
-                          )
-                        }
-                        className={`${actionButton} bg-purple-100 text-purple-700 hover:bg-purple-200`}
-                        title="С праздничным режимом"
-                      >
-                        🎁 Ссылка для адресата
-                      </button>
+                          <button
+                            onClick={() => downloadPDF(page.id)}
+                            className="flex items-center justify-center gap-2 rounded-lg bg-blue-100 px-3 py-2.5 text-xs font-medium text-blue-700 transition hover:bg-blue-200 sm:text-sm"
+                            title="Скачать альбом пожеланий"
+                          >
+                            📄 Скачать альбом пожеланий
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Разделитель */}
+                      <div className="border-t border-gray-100"></div>
                     </>
                   )}
 
-                  <button
-                    onClick={() =>
-                      router.push(`/dashboard/pages/${page.id}/edit`)
-                    }
-                    className={`${actionButton} bg-blue-100 text-blue-700 hover:bg-blue-200`}
-                  >
-                    Редактировать
-                  </button>
+                  {/* Блок: Управление */}
+                  <div>
+                    <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                      Управление
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        onClick={() =>
+                          router.push(`/dashboard/pages/${page.id}/edit`)
+                        }
+                        className="rounded-lg bg-blue-100 px-3 py-2 text-xs font-medium text-blue-700 transition hover:bg-blue-200 sm:text-sm"
+                      >
+                        ✏️ Редактировать
+                      </button>
 
-                  <button
-                    onClick={() =>
-                      router.push(`/dashboard/pages/${page.id}/moderation`)
-                    }
-                    className={`${actionButton} bg-purple-100 text-purple-700 hover:bg-purple-200`}
-                  >
-                    Модерация
-                  </button>
+                      <button
+                        onClick={() =>
+                          router.push(`/dashboard/pages/${page.id}/moderation`)
+                        }
+                        className="rounded-lg bg-purple-100 px-3 py-2 text-xs font-medium text-purple-700 transition hover:bg-purple-200 sm:text-sm"
+                      >
+                        ✅ Модерация
+                      </button>
 
-                  <button
-                    onClick={() => togglePublish(page)}
-                    className={`${actionButton} ${
-                      page.isPublished
-                        ? 'bg-orange-100 text-orange-700 hover:bg-orange-200'
-                        : 'bg-green-100 text-green-700 hover:bg-green-200'
-                    }`}
-                  >
-                    {page.isPublished ? 'Снять' : 'Опубликовать'}
-                  </button>
+                      <button
+                        onClick={() => togglePublish(page)}
+                        className={`rounded-lg px-3 py-2 text-xs font-medium transition sm:text-sm ${
+                          page.isPublished
+                            ? 'bg-orange-100 text-orange-700 hover:bg-orange-200'
+                            : 'bg-green-100 text-green-700 hover:bg-green-200'
+                        }`}
+                      >
+                        {page.isPublished ? '📥 Снять' : '📤 Опубликовать'}
+                      </button>
 
-                  <button
-                    onClick={() => handleDelete(page.id)}
-                    className={`${actionButton} bg-red-100 text-red-700 hover:bg-red-200`}
-                  >
-                    Удалить
-                  </button>
+                      <button
+                        onClick={() => handleDelete(page.id)}
+                        className="rounded-lg bg-red-100 px-3 py-2 text-xs font-medium text-red-700 transition hover:bg-red-200 sm:text-sm"
+                      >
+                        🗑️ Удалить
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </article>
             ))}

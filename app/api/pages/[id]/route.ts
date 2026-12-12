@@ -54,6 +54,7 @@ export async function DELETE(
 ) {
   const { id } = await params
   
+  await prisma.wish.deleteMany({ where: { pageId: id } })
   await prisma.page.delete({ where: { id } })
   return NextResponse.json({ success: true })
 }
