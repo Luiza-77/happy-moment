@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export default function WishForm({ pageId }: { pageId: string }) {
   const [name, setName] = useState('')
@@ -7,6 +7,15 @@ export default function WishForm({ pageId }: { pageId: string }) {
   const [msg, setMsg] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [alreadySent, setAlreadySent] = useState(false)
+
+  // Проверяем при загрузке, отправлял ли уже этот браузер пожелание
+  useEffect(() => {
+    const key = `wishes_sent_${pageId}`
+    if (localStorage.getItem(key) === 'true') {
+      setAlreadySent(true)
+    }
+  }, [pageId])
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -18,10 +27,30 @@ export default function WishForm({ pageId }: { pageId: string }) {
         body: JSON.stringify({ authorName: name, text }),
       })
       const data = await res.json()
-      if (!res.ok) { setError(data.error); return }
+      if (!res.ok) { setError(data.error); setLoading(false); return }
+
+      // Сохраняем флаг в localStorage
+      localStorage.setItem(`wishes_sent_${pageId}`, 'true')
+
       setMsg('Пожелание отправлено на модерацию')
       setName(''); setText('')
+      setAlreadySent(true)
     } catch { setError('Ошибка отправки') } finally { setLoading(false) }
+  }
+
+  // Если уже отправлял — показываем сообщение вместо формы
+  if (alreadySent) {
+    return (
+      <div className="bg-white rounded-xl p-6 shadow-sm text-center">
+        <div className="text-4xl mb-3">💌</div>
+        <h3 className="text-xl font-bold text-gray-900 mb-2">
+          Спасибо за ваше пожелание!
+        </h3>
+        <p className="text-sm text-gray-600">
+          Ваше сообщение уже отправлено на модерацию организатору.
+        </p>
+      </div>
+    )
   }
 
   return (

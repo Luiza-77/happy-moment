@@ -233,10 +233,15 @@ export default function DashboardPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-purple-50 px-3 py-4 sm:px-6 sm:py-8">
-      <div className="mx-auto w-full max-w-4xl">
+    <main className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100 relative overflow-hidden px-3 py-4 sm:px-6 sm:py-8">
+      {/* Декоративные размытые круги на фоне */}
+      <div className="absolute top-0 left-0 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+      <div className="absolute top-0 right-0 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+      <div className="absolute bottom-0 left-1/2 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+
+      <div className="mx-auto w-full max-w-4xl relative z-10">
         {/* Шапка */}
-        <header className="mb-6 flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-sm sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
+        <header className="mb-6 flex flex-col gap-3 rounded-2xl bg-white/80 backdrop-blur-sm p-5 shadow-sm sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
             🎉 Happy Moment
           </h1>
@@ -279,7 +284,7 @@ export default function DashboardPage() {
 
         {/* Список страниц */}
         {pages.length === 0 ? (
-          <div className="rounded-xl bg-white px-5 py-10 text-center shadow-sm sm:px-8 sm:py-12">
+          <div className="rounded-xl bg-white/80 backdrop-blur-sm px-5 py-10 text-center shadow-sm sm:px-8 sm:py-12">
             <div className="mb-3 text-4xl">💌</div>
 
             <p className="mb-4 text-gray-500">У вас пока нет страниц</p>
@@ -297,7 +302,7 @@ export default function DashboardPage() {
             {pages.map((page) => (
               <article
                 key={page.id}
-                className="min-w-0 rounded-2xl bg-white p-5 shadow-sm transition hover:shadow-md sm:p-6"
+                className="min-w-0 rounded-2xl bg-white/90 backdrop-blur-sm p-5 shadow-sm transition hover:shadow-md sm:p-6"
               >
                 {/* Информация о странице */}
                 <div className="mb-5 min-w-0">
@@ -474,6 +479,33 @@ export default function DashboardPage() {
           </div>
         )}
       </div>
+
+      {/* Анимация фоновых кругов */}
+      <style jsx global>{`
+        @keyframes blob {
+          0% {
+            transform: translate(0px, 0px) scale(1);
+          }
+          33% {
+            transform: translate(30px, -50px) scale(1.1);
+          }
+          66% {
+            transform: translate(-20px, 20px) scale(0.9);
+          }
+          100% {
+            transform: translate(0px, 0px) scale(1);
+          }
+        }
+        .animate-blob {
+          animation: blob 8s infinite ease-in-out;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+      `}</style>
     </main>
   )
 }
